@@ -238,7 +238,7 @@ same mental model as tool gating.
 (`POST /v1/rag/gate`, `POST /v1/rag/taint/evaluate`).
 
 **Standards:** OWASP-LLM08 (vector/embedding), LLM01 (indirect injection); ATLAS
-AML.T0046; NIST AI RMF MEASURE-2.7.
+AML.T0070 (RAG Poisoning); NIST AI RMF MEASURE-2.7.
 
 ---
 

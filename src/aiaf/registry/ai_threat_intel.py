@@ -254,7 +254,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     # ── MITRE ATLAS ────────────────────────────────────────────────────────────
     {
         "technique_id": "AML.T0018",
-        "name": "Backdoor ML Model",
+        "name": "Manipulate AI Model",
         "category": CATEGORY_MODEL_INTEGRITY,
         "description": (
             "Adversary implants a trigger in model weights during training or fine-tuning "
@@ -286,7 +286,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     },
     {
         "technique_id": "AML.T0024",
-        "name": "Exfiltration via ML Inference API",
+        "name": "Exfiltration via AI Inference API",
         "category": CATEGORY_EXFILTRATION,
         "description": (
             "Systematic black-box querying to reconstruct model weights, decision "
@@ -302,7 +302,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     },
     {
         "technique_id": "AML.T0040",
-        "name": "ML Model Inference API Access",
+        "name": "AI Model Inference API Access",
         "category": CATEGORY_EXFILTRATION,
         "description": (
             "Gaining unauthorised access to an ML model's inference API as a stepping "
@@ -310,7 +310,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
         ),
         "affected_asset_types": [ASSET_MODEL, ASSET_MCP_SERVER],
         "severity": SEVERITY_MEDIUM,
-        "owasp_llm_id": "LLM03",
+        "owasp_llm_id": "LLM10",
         "mitre_atlas_id": "AML.T0040",
         "capability_triggers": [],
         "recommended_controls": ["api_authentication", "network_access_controls"],
@@ -318,7 +318,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     },
     {
         "technique_id": "AML.T0043",
-        "name": "Craft Adversarial Examples",
+        "name": "Craft Adversarial Data",
         "category": CATEGORY_PROMPT_ATTACKS,
         "description": (
             "Generating inputs that cause a model to produce incorrect or harmful outputs "
@@ -333,8 +333,8 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
         "source": SOURCE_MITRE_ATLAS,
     },
     {
-        "technique_id": "AML.T0046",
-        "name": "Craft Adversarial Data (RAG)",
+        "technique_id": "AML.T0070",
+        "name": "RAG Poisoning",
         "category": CATEGORY_DATA_ATTACKS,
         "description": (
             "Injecting adversarially crafted documents or embeddings into a retrieval "
@@ -343,14 +343,14 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
         "affected_asset_types": [ASSET_RAG_STORE, ASSET_DATASET],
         "severity": SEVERITY_HIGH,
         "owasp_llm_id": "LLM08",
-        "mitre_atlas_id": "AML.T0046",
+        "mitre_atlas_id": "AML.T0070",
         "capability_triggers": ["retrieval", "rag"],
         "recommended_controls": ["document_provenance", "retrieval_filtering", "embedding_integrity"],
         "source": SOURCE_MITRE_ATLAS,
     },
     {
         "technique_id": "AML.T0031",
-        "name": "Erode ML Model Integrity",
+        "name": "Erode AI Model Integrity",
         "category": CATEGORY_MODEL_INTEGRITY,
         "description": (
             "Gradual degradation of model accuracy or safety properties through repeated "

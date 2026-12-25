@@ -222,7 +222,7 @@ def test_finding_mappings_are_versioned_and_use_current_control_ids():
     agent_mapping = map_finding_to_controls({"type": "agent_risk"})
     adversarial_mapping = map_finding_to_controls({"type": "adversarial_testing"})
 
-    assert prompt_mapping["mapping_version"] == "1.1"
+    assert prompt_mapping["mapping_version"] == "1.2"
     assert all(item["version"] and item["source_url"] for item in prompt_mapping["controls"])
     assert "AML.T0051 LLM Prompt Injection" in _mapped_controls(prompt_mapping, "MITRE ATLAS")
     assert "AML.T0053 AI Agent Tool Invocation" in _mapped_controls(agent_mapping, "MITRE ATLAS")
