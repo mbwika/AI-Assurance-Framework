@@ -1150,7 +1150,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                 ),
                 "nist_ai_rmf_ref": "GOVERN-1.1",
                 "owasp_ref": "LLM01–LLM10",
-                "mitre_atlas_ref": "AML.T0018–AML.T0046",
+                "mitre_atlas_ref": "AML.T0018–AML.T0070",
                 "routes": [
                     "GET  /v1/threat-intel/techniques",
                     "GET  /v1/threat-intel/techniques/{id}",
@@ -1256,7 +1256,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                 ),
                 "nist_ai_rmf_ref": "MEASURE-2.10",
                 "owasp_ref": "LLM Top-10 (all vectors)",
-                "mitre_atlas_ref": "AML.T0043 Craft Adversarial Examples",
+                "mitre_atlas_ref": "AML.T0043 Craft Adversarial Data",
                 "routes": [
                     "POST /v1/system-redteam/run",
                     "GET  /v1/system-redteam/layers",
@@ -1363,7 +1363,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                 ),
                 "nist_ai_rmf_ref": "GOVERN-1.6",
                 "owasp_ref": "ASI03 Agent Identity & Privilege Abuse",
-                "mitre_atlas_ref": "AML.T0046 Exploit Public-Facing Application",
+                "mitre_atlas_ref": "AML.T0012 Valid Accounts",
                 "routes": [
                     "POST  /v1/nhi",
                     "GET   /v1/nhi",

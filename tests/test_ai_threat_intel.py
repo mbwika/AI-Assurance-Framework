@@ -71,7 +71,7 @@ class TestBuiltins:
     def test_mitre_atlas_techniques_present(self):
         ids = {t["technique_id"] for t in _BUILTIN_THREATS}
         for tid in ["AML.T0018", "AML.T0020", "AML.T0024", "AML.T0031",
-                    "AML.T0040", "AML.T0043", "AML.T0046"]:
+                    "AML.T0040", "AML.T0043", "AML.T0070"]:
             assert tid in ids
 
     def test_owasp_agentic_techniques_present(self):

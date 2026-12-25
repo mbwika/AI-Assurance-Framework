@@ -308,7 +308,7 @@ FINDING_MAPPINGS = {
             "LLM02 Sensitive Information Disclosure",
         ],
         "mitre_atlas": [
-            "AML.T0010 ML Supply Chain Compromise",
+            "AML.T0010 AI Supply Chain Compromise",
         ],
         "nist_ai_rmf": ["GOVERN 1.2", "MANAGE 4.1"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 12 Record Keeping"],
@@ -363,7 +363,7 @@ FINDING_MAPPINGS = {
             "LLM06 Excessive Agency",
         ],
         "mitre_atlas": [
-            "AML.T0010 ML Supply Chain Compromise",
+            "AML.T0010 AI Supply Chain Compromise",
         ],
         "nist_ai_rmf": ["GOVERN 1.2", "MANAGE 4.1"],
         "eu_ai_act": ["Article 9 Risk Management", "Article 13 Transparency"],
@@ -402,7 +402,7 @@ FINDING_MAPPINGS = {
     },
     "telemetry_anomaly": {
         "owasp_llm": ["LLM01 Prompt Injection", "LLM10 Unbounded Consumption"],
-        "mitre_atlas": ["AML.T0040 ML Supply Chain Compromise"],
+        "mitre_atlas": ["AML.T0040 AI Model Inference API Access"],
         "nist_ai_rmf": ["MEASURE 2.6", "MANAGE 1.3"],
         "eu_ai_act": ["Article 9 Risk Management"],
     },
@@ -424,27 +424,27 @@ FINDING_MAPPINGS = {
     # Phase E — Advanced Assurance
     "poisoning_backdoor_detection": {
         "owasp_llm": ["LLM04 Data and Model Poisoning"],
-        "mitre_atlas": ["AML.T0018 Backdoor ML Model", "AML.T0020 Poison Training Data"],
+        "mitre_atlas": ["AML.T0018 Manipulate AI Model", "AML.T0020 Poison Training Data"],
         "nist_ai_rmf": ["MEASURE 2.5", "MANAGE 2.2"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 15 Accuracy"],
         "cis_controls": ["CIS 16.1"],
     },
     "model_extraction_risk": {
         "owasp_llm": ["LLM10 Unbounded Consumption"],
-        "mitre_atlas": ["AML.T0024 Exfiltration via ML Inference API"],
+        "mitre_atlas": ["AML.T0024 Exfiltration via AI Inference API"],
         "nist_ai_rmf": ["MEASURE 2.6", "GOVERN 2.2"],
         "eu_ai_act": ["Article 15 Accuracy", "Article 13 Transparency"],
         "cis_controls": ["CIS 3.3", "CIS 14.6"],
     },
     "benchmark_contamination": {
         "owasp_llm": ["LLM04 Data and Model Poisoning"],
-        "mitre_atlas": ["AML.T0046 Craft Adversarial Data"],
+        "mitre_atlas": ["AML.T0043 Craft Adversarial Data"],
         "nist_ai_rmf": ["MEASURE 1.1", "MEASURE 2.5"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 15 Accuracy"],
     },
     "adversary_simulation": {
         "owasp_llm": ["LLM01 Prompt Injection", "LLM05 Improper Output Handling", "LLM10 Unbounded Consumption"],
-        "mitre_atlas": ["AML.T0043 Craft Adversarial Examples", "AML.T0024 Exfiltration via ML API"],
+        "mitre_atlas": ["AML.T0043 Craft Adversarial Data", "AML.T0024 Exfiltration via AI Inference API"],
         "nist_ai_rmf": ["MEASURE 2.7", "GOVERN 5.1"],
         "eu_ai_act": ["Article 9 Risk Management"],
         "cis_controls": ["CIS 18.2", "CIS 18.5"],
@@ -459,7 +459,7 @@ FINDING_MAPPINGS = {
         "eu_ai_act": ["Article 9 Risk Management", "Article 72 Incident Reporting"],
         "owasp_llm": ["LLM01 Prompt Injection", "LLM03 Supply Chain", "LLM04 Data and Model Poisoning"],
         "mitre_atlas": ["AML.T0018", "AML.T0020", "AML.T0024", "AML.T0031",
-                        "AML.T0040", "AML.T0043", "AML.T0046"],
+                        "AML.T0040", "AML.T0043", "AML.T0070"],
         "cis_controls": ["CIS 12.2", "CIS 17.1"],
     },
     "resource_abuse_monitoring": {
@@ -479,7 +479,7 @@ FINDING_MAPPINGS = {
         "nist_ai_rmf": ["MEASURE 2.6", "MANAGE 2.4", "GOVERN 6.2"],
         "eu_ai_act": ["Article 9 Risk Management", "Article 14 Human Oversight"],
         "owasp_agentic": ["ASI06 Memory & Context Poisoning"],
-        "mitre_atlas": ["AML.T0020 Poison Training Data", "AML.T0024 Exfiltration via ML Inference"],
+        "mitre_atlas": ["AML.T0020 Poison Training Data", "AML.T0024 Exfiltration via AI Inference API"],
         "cis_controls": ["CIS 13.1", "CIS 13.5"],
     },
     "agent_topology": {
@@ -494,7 +494,7 @@ FINDING_MAPPINGS = {
         "nist_ai_rmf": ["GOVERN 1.6", "MANAGE 2.2", "MAP 5.1"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 9 Risk Management"],
         "owasp_agentic": ["ASI03 Agent Identity & Privilege Abuse"],
-        "mitre_atlas": ["AML.T0046"],
+        "mitre_atlas": ["AML.T0012"],
         "cis_controls": ["CIS 5.1", "CIS 5.3", "CIS 6.1", "CIS 6.8"],
         "iso_42001": ["6.1.2 AI risk assessment"],
     },
@@ -511,7 +511,7 @@ FINDING_MAPPINGS = {
         "eu_ai_act": ["Article 9 Risk Management", "Article 62 Serious Incidents"],
         "owasp_llm": ["LLM01 Prompt Injection", "LLM03 Supply Chain", "LLM06 Excessive Agency",
                       "LLM10 Unbounded Consumption"],
-        "mitre_atlas": ["AML.T0043", "AML.T0020", "AML.T0046"],
+        "mitre_atlas": ["AML.T0043", "AML.T0020", "AML.T0070"],
         "cis_controls": ["CIS 18.3", "CIS 17.9"],
     },
     # Phase G
@@ -520,7 +520,7 @@ FINDING_MAPPINGS = {
         "eu_ai_act": ["Article 28 Obligations Deployers", "Annex I GPAI"],
         "owasp_agentic": ["ASI04 Supply-Chain Vulnerabilities in AI Systems"],
         "owasp_llm": ["LLM03 Supply Chain"],
-        "mitre_atlas": ["AML.T0010 ML Supply Chain Compromise", "AML.T0018"],
+        "mitre_atlas": ["AML.T0010 AI Supply Chain Compromise", "AML.T0018"],
         "cis_controls": ["CIS 2.1", "CIS 16.1"],
         "nist_csf": ["ID.SC-3", "PR.DS-6"],
     },
@@ -529,7 +529,7 @@ FINDING_MAPPINGS = {
         "eu_ai_act": ["Article 28 Obligations Deployers"],
         "owasp_agentic": ["ASI04 Supply-Chain Vulnerabilities in AI Systems"],
         "owasp_llm": ["LLM03 Supply Chain"],
-        "mitre_atlas": ["AML.T0010 ML Supply Chain Compromise"],
+        "mitre_atlas": ["AML.T0010 AI Supply Chain Compromise"],
         "cis_controls": ["CIS 2.2", "CIS 16.6"],
         "nist_csf": ["DE.CM-8", "PR.DS-6"],
     },
@@ -537,7 +537,7 @@ FINDING_MAPPINGS = {
         "nist_ai_rmf": ["MANAGE 2.4", "MEASURE 2.6"],
         "eu_ai_act": ["Article 9 Risk Management"],
         "owasp_agentic": ["ASI05 Unexpected Code Execution"],
-        "mitre_atlas": ["AML.T0046", "AML.T0047"],
+        "mitre_atlas": ["AML.T0105"],
         "cis_controls": ["CIS 4.6", "CIS 4.8", "CIS 8.1"],
         "nist_csf": ["PR.IP-1", "DE.CM-7"],
     },
@@ -553,7 +553,7 @@ FINDING_MAPPINGS = {
             "ASI04 Uncontrolled Autonomy",
             "ASI05 Unexpected Code Execution",
         ],
-        "mitre_atlas": ["AML.T0043", "AML.T0020", "AML.T0046"],
+        "mitre_atlas": ["AML.T0043", "AML.T0020", "AML.T0070"],
         "cis_controls": ["CIS 18.1", "CIS 17.9"],
         "nist_csf": ["ID.RA-1", "DE.CM-3", "PR.IP-12"],
     },
@@ -629,4 +629,4 @@ def map_finding_to_controls(finding: dict[str, Any]) -> dict[str, Any]:
                 "controls": list(standard_controls),
             }
         )
-    return {"mapping_version": "1.1", "controls": controls}
+    return {"mapping_version": "1.2", "controls": controls}
