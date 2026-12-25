@@ -36,6 +36,24 @@ STANDARD_PROFILES: dict[str, dict[str, str]] = {
     },
 }
 
+# The OWASP Top 10 for LLM Applications, 2025 edition: the only OWASP LLM ids
+# and names AIAF cites. The 2023 edition reused several numbers for different
+# risks (2023 LLM03 was Training Data Poisoning, 2025 LLM03 is Supply Chain),
+# so a label is never translated by its number alone; see
+# tests/test_owasp_llm_2025_labels.py, which holds every label to this table.
+OWASP_LLM_TOP_10_2025: dict[str, str] = {
+    "LLM01": "Prompt Injection",
+    "LLM02": "Sensitive Information Disclosure",
+    "LLM03": "Supply Chain",
+    "LLM04": "Data and Model Poisoning",
+    "LLM05": "Improper Output Handling",
+    "LLM06": "Excessive Agency",
+    "LLM07": "System Prompt Leakage",
+    "LLM08": "Vector and Embedding Weaknesses",
+    "LLM09": "Misinformation",
+    "LLM10": "Unbounded Consumption",
+}
+
 REFERENCE_PROFILES: dict[str, dict[str, dict[str, str]]] = {
     "NIST AI RMF": {
         "GOVERN 1.1": {"summary": "Establish and communicate AI governance policies, roles, and accountability structures."},
@@ -72,12 +90,14 @@ REFERENCE_PROFILES: dict[str, dict[str, dict[str, str]]] = {
     "OWASP Top 10 for LLMs": {
         "LLM01 Prompt Injection": {"summary": "Guard against instructions or content that manipulate model behavior outside intended policy."},
         "LLM02 Sensitive Information Disclosure": {"summary": "Prevent models from exposing secrets, personal data, or other protected information."},
-        "LLM03 Supply Chain Vulnerabilities": {"summary": "Manage compromise risks across the AI supply chain: models, datasets, plugins, adapters, and third-party components."},
+        "LLM03 Supply Chain": {"summary": "Manage compromise risks across the AI supply chain: models, datasets, plugins, adapters, and third-party components."},
         "LLM04 Data and Model Poisoning": {"summary": "Detect and prevent tampering with training data or model weights that encodes backdoors or degrades behavior."},
-        "LLM05 Supply Chain Vulnerabilities": {"summary": "Manage compromise risks in models, datasets, plugins, dependencies, and third-party components."},
+        "LLM05 Improper Output Handling": {"summary": "Validate and sanitize model output before it reaches downstream components, interpreters, or users."},
         "LLM06 Excessive Agency": {"summary": "Constrain tool use, permissions, and autonomous actions so the model cannot exceed intended authority."},
         "LLM07 System Prompt Leakage": {"summary": "Protect hidden prompts, policies, and control instructions from disclosure or extraction."},
-        "LLM09 Misinformation": {"summary": "Detect and reduce false, misleading, or fabricated outputs that may cause harm."},
+        "LLM08 Vector and Embedding Weaknesses": {"summary": "Secure vector stores, embeddings, and retrieval against poisoning, leakage, and unauthorized access."},
+        "LLM09 Misinformation": {"summary": "Detect and reduce false, misleading, or fabricated outputs, and overreliance on them, that may cause harm."},
+        "LLM10 Unbounded Consumption": {"summary": "Bound resource use, cost, and query volume, including model extraction through unrestricted inference."},
     },
     "MITRE ATLAS": {
         "AML.T0010 AI Supply Chain Compromise": {"summary": "Adversaries compromise the AI supply chain, including model sources, components, or dependencies."},
@@ -144,7 +164,7 @@ FINDING_MAPPINGS = {
         "cis_controls": ["Control 6 Access Control Management"],
     },
     "supply_chain": {
-        "owasp_llm": ["LLM05 Supply Chain Vulnerabilities"],
+        "owasp_llm": ["LLM03 Supply Chain"],
         "mitre_atlas": ["AML.T0010 AI Supply Chain Compromise"],
         "nist_ai_rmf": ["GOVERN 6.1", "MAP 4.1", "MAP 4.2"],
         "nist_ssdf": ["PO.3", "PS.3"],
@@ -181,14 +201,14 @@ FINDING_MAPPINGS = {
     # acquired third-party AI component (GOVERN/MAP/MANAGE), aligned with the EU
     # AI Act provider/deployer due-diligence obligations and supply-chain control.
     "adoption_triage": {
-        "owasp_llm": ["LLM05 Supply Chain Vulnerabilities"],
+        "owasp_llm": ["LLM03 Supply Chain"],
         "nist_ai_rmf": ["GOVERN 6.1", "GOVERN 1.1", "MAP 4.1", "MANAGE 1.2"],
         "eu_ai_act": ["Article 9 Risk Management", "Article 26 Deployer Obligations"],
         "cis_controls": ["Control 2 Inventory and Control of Software Assets"],
     },
     # MCP tool supply-chain scanner: injection/rug-pull/SSRF in tool descriptors.
     "mcp_tool_poisoning": {
-        "owasp_llm": ["LLM01 Prompt Injection", "LLM07 System Prompt Leakage"],
+        "owasp_llm": ["LLM01 Prompt Injection", "LLM03 Supply Chain"],
         "mitre_atlas": [
             "AML.T0051 LLM Prompt Injection",
             "AML.T0053 AI Agent Tool Invocation",
@@ -198,7 +218,7 @@ FINDING_MAPPINGS = {
     },
     # Backdoor/trojan heuristics: weight-level tampering and implant detection.
     "backdoor_heuristics": {
-        "owasp_llm": ["LLM03 Supply Chain Vulnerabilities", "LLM04 Data and Model Poisoning"],
+        "owasp_llm": ["LLM03 Supply Chain", "LLM04 Data and Model Poisoning"],
         "mitre_atlas": [
             "AML.T0018 Manipulate AI Model",
             "AML.T0020 Poison Training Data",
@@ -284,7 +304,7 @@ FINDING_MAPPINGS = {
     # RAG vector-store inventory: governance of registered stores and documents.
     "rag_inventory": {
         "owasp_llm": [
-            "LLM03 Supply Chain Vulnerabilities",
+            "LLM03 Supply Chain",
             "LLM02 Sensitive Information Disclosure",
         ],
         "mitre_atlas": [
@@ -298,7 +318,7 @@ FINDING_MAPPINGS = {
     "agent_registry": {
         "owasp_llm": [
             "LLM06 Excessive Agency",
-            "LLM03 Supply Chain Vulnerabilities",
+            "LLM03 Supply Chain",
         ],
         "mitre_atlas": [
             "AML.T0051 LLM Prompt Injection",
@@ -339,8 +359,8 @@ FINDING_MAPPINGS = {
     # Signed tool manifests: supply-chain attestation for tool capability sets.
     "tool_manifest": {
         "owasp_llm": [
-            "LLM03 Supply Chain Vulnerabilities",
-            "LLM07 System Prompt Leakage",
+            "LLM03 Supply Chain",
+            "LLM06 Excessive Agency",
         ],
         "mitre_atlas": [
             "AML.T0010 ML Supply Chain Compromise",
@@ -376,13 +396,12 @@ FINDING_MAPPINGS = {
     },
     # Phase D — Continuous Security Operations
     "ops_scheduler": {
-        "owasp_llm": ["LLM09 Overreliance"],
         "nist_ai_rmf": ["GOVERN 1.7", "GOVERN 6.2"],
         "eu_ai_act": ["Article 9 Risk Management"],
         "cis_controls": ["CIS 18.1"],
     },
     "telemetry_anomaly": {
-        "owasp_llm": ["LLM09 Overreliance"],
+        "owasp_llm": ["LLM01 Prompt Injection", "LLM10 Unbounded Consumption"],
         "mitre_atlas": ["AML.T0040 ML Supply Chain Compromise"],
         "nist_ai_rmf": ["MEASURE 2.6", "MANAGE 1.3"],
         "eu_ai_act": ["Article 9 Risk Management"],
@@ -404,27 +423,27 @@ FINDING_MAPPINGS = {
     },
     # Phase E — Advanced Assurance
     "poisoning_backdoor_detection": {
-        "owasp_llm": ["LLM03 Training Data Poisoning"],
+        "owasp_llm": ["LLM04 Data and Model Poisoning"],
         "mitre_atlas": ["AML.T0018 Backdoor ML Model", "AML.T0020 Poison Training Data"],
         "nist_ai_rmf": ["MEASURE 2.5", "MANAGE 2.2"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 15 Accuracy"],
         "cis_controls": ["CIS 16.1"],
     },
     "model_extraction_risk": {
-        "owasp_llm": ["LLM10 Model Theft"],
+        "owasp_llm": ["LLM10 Unbounded Consumption"],
         "mitre_atlas": ["AML.T0024 Exfiltration via ML Inference API"],
         "nist_ai_rmf": ["MEASURE 2.6", "GOVERN 2.2"],
         "eu_ai_act": ["Article 15 Accuracy", "Article 13 Transparency"],
         "cis_controls": ["CIS 3.3", "CIS 14.6"],
     },
     "benchmark_contamination": {
-        "owasp_llm": ["LLM03 Training Data Poisoning"],
+        "owasp_llm": ["LLM04 Data and Model Poisoning"],
         "mitre_atlas": ["AML.T0046 Craft Adversarial Data"],
         "nist_ai_rmf": ["MEASURE 1.1", "MEASURE 2.5"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 15 Accuracy"],
     },
     "adversary_simulation": {
-        "owasp_llm": ["LLM01 Prompt Injection", "LLM02 Insecure Output Handling", "LLM10 Model Theft"],
+        "owasp_llm": ["LLM01 Prompt Injection", "LLM05 Improper Output Handling", "LLM10 Unbounded Consumption"],
         "mitre_atlas": ["AML.T0043 Craft Adversarial Examples", "AML.T0024 Exfiltration via ML API"],
         "nist_ai_rmf": ["MEASURE 2.7", "GOVERN 5.1"],
         "eu_ai_act": ["Article 9 Risk Management"],
@@ -610,4 +629,4 @@ def map_finding_to_controls(finding: dict[str, Any]) -> dict[str, Any]:
                 "controls": list(standard_controls),
             }
         )
-    return {"mapping_version": "1.0", "controls": controls}
+    return {"mapping_version": "1.1", "controls": controls}

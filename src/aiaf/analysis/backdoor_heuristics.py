@@ -115,7 +115,7 @@ def _h1_finetuned_unverified(
                 "Fine-tuned models from unverifiable origins are the primary vector "
                 "for data-poisoning and PEFT-based trojan implants."
             ),
-            refs=["AML.T0018", "AML.T0020", "OWASP-LLM03"],
+            refs=["AML.T0018", "AML.T0020", "OWASP-LLM04"],
             detail={"lineage_source": lineage_source, "provenance_score": prov_score},
         )
     return None
@@ -140,7 +140,7 @@ def _h2_merge_component_unverified(lineage: dict[str, Any]) -> dict[str, Any] | 
                 "Merged weight spaces are opaque; a malicious component "
                 "can survive merging via low-rank subspace injection."
             ),
-            refs=["AML.T0020", "OWASP-LLM03"],
+            refs=["AML.T0020", "OWASP-LLM04"],
             detail={"merge_flags": flags, "unverified_count": n_unverified},
         )
     return None
@@ -167,7 +167,7 @@ def _h3_provenance_critically_low(
                 "present and loadable.  A weight artifact we cannot trace at all "
                 "is the highest-risk configuration for a pre-implanted backdoor."
             ),
-            refs=["AML.T0018", "OWASP-LLM03", "NIST-AI-RMF-MS-2.5"],
+            refs=["AML.T0018", "OWASP-LLM04", "NIST-AI-RMF-MS-2.5"],
             detail={"provenance_score": prov_score, "weights_present": True},
         )
     return None
@@ -195,7 +195,7 @@ def _h4_parameter_count_contradiction(
                     "correspond to the claimed checkpoint — a known signal for "
                     "checkpoint-swap or weight-replacement attacks."
                 ),
-                refs=["AML.T0018", "OWASP-LLM03"],
+                refs=["AML.T0018", "OWASP-LLM04"],
                 detail={"declared": declared, "derived": derived},
             )
     return None
@@ -259,7 +259,7 @@ def _h6_lineage_unverifiable(lineage: dict[str, Any] | None) -> dict[str, Any] |
                 "Without a known lineage we cannot bound the training provenance, "
                 "which is prerequisite to evaluating fine-tuning attack surface."
             ),
-            refs=["AML.T0018", "OWASP-LLM03"],
+            refs=["AML.T0018", "OWASP-LLM04"],
             detail={"arch_consistency": arch_consistency, "lineage_source": lineage_source},
         )
     return None

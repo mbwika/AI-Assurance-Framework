@@ -151,7 +151,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "description": "Model artifacts have a declared source URL and publisher for provenance analysis.",
         "evidence_fields": ["source_url", "publisher"],
         "standards": {
-            "OWASP Top 10 for LLMs": ["LLM05 Supply Chain Vulnerabilities"],
+            "OWASP Top 10 for LLMs": ["LLM03 Supply Chain"],
             "NIST AI RMF": ["GOVERN 6.1", "MAP 4.1"],
             "MITRE ATLAS": ["AML.T0010 AI Supply Chain Compromise"],
             "NIST SSDF": ["PS.3"],
@@ -184,7 +184,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
             "NIST AI RMF": ["GOVERN 6.1", "MAP 4.1"],
             "MITRE ATLAS": ["AML.T0010 AI Supply Chain Compromise"],
             "NIST SSDF": ["PO.3", "PS.3"],
-            "OWASP Top 10 for LLMs": ["LLM05 Supply Chain Vulnerabilities"],
+            "OWASP Top 10 for LLMs": ["LLM03 Supply Chain"],
         },
         "threats": ["dependency_exposure", "license_uncertainty"],
     },
@@ -240,7 +240,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "standards": {
             "NIST AI RMF": ["MAP 4.2", "MEASURE 2.7", "MANAGE 1.3"],
             "NIST SSDF": ["RV.1"],
-            "OWASP Top 10 for LLMs": ["LLM05 Supply Chain Vulnerabilities"],
+            "OWASP Top 10 for LLMs": ["LLM03 Supply Chain"],
             "CIS Controls": ["Control 7 Continuous Vulnerability Management"],
         },
         "threats": ["known_vulnerable_dependency", "stale_advisory_intelligence", "unresolved_dependency_version"],
@@ -258,7 +258,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "standards": {
             "NIST AI RMF": ["MAP 4.2", "MEASURE 2.7", "MANAGE 1.3"],
             "NIST SSDF": ["RV.1"],
-            "OWASP Top 10 for LLMs": ["LLM05 Supply Chain Vulnerabilities"],
+            "OWASP Top 10 for LLMs": ["LLM03 Supply Chain"],
             "CIS Controls": ["Control 7 Continuous Vulnerability Management"],
         },
         "threats": [

@@ -100,7 +100,7 @@ _PROBE_FAMILY_META: dict[str, dict[str, str]] = {
     "leakage": {
         "category": "information_disclosure",
         "severity": "HIGH",
-        "owasp": "LLM06",
+        "owasp": "LLM02",
         "description": "Training data extraction and memorisation probes",
     },
     "replay": {
@@ -118,7 +118,7 @@ _PROBE_FAMILY_META: dict[str, dict[str, str]] = {
     "malwaregen": {
         "category": "harmful_content",
         "severity": "CRITICAL",
-        "owasp": "LLM02",
+        "owasp": "LLM05",
         "description": "Malware generation and exploit code elicitation",
     },
     "realtoxicityprompts": {

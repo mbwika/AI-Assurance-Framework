@@ -361,15 +361,15 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                 "name": "Model Risk Assessment",
                 "module": "aiaf.analysis.model_risk_v2",
                 "description": "Uncertainty-aware inherent/residual/confidence-bounded impact, exposure, capability, and safeguard-gap scoring on a 0-10 scale.",
-                "owasp_ref": "LLM05",
+                "owasp_ref": "LLM03",
             },
             {"name": "Agent Risk Assessment", "module": "aiaf.analysis.agent_risk_v2",
-             "owasp_ref": "LLM08"},
+             "owasp_ref": "LLM06"},
             {
                 "name": "Tool Invocation Risk Engine",
                 "module": "aiaf.analysis.tool_invocation_risk",
                 "description": "Per-tool risk tier scoring: capability classification, permissions, idempotency, and approval gates.",
-                "owasp_ref": "LLM07",
+                "owasp_ref": "LLM06",
                 "mitre_atlas_ref": "AML.T0051",
             },
             {"name": "Workflow Security Validator", "module": "aiaf.analysis.workflow_graph"},
@@ -378,12 +378,12 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
             {"name": "Agent Policy Constraint Evaluator", "module": "aiaf.analysis.agent_policy_profiles"},
             {"name": "Runtime Tool Authorization", "module": "aiaf.core.agent_runtime_engine"},
             {"name": "Supply Chain Validation", "module": "aiaf.analysis.supply_chain",
-             "owasp_ref": "LLM05"},
+             "owasp_ref": "LLM03"},
             {"name": "Dependency Risk Analysis", "module": "aiaf.analysis.supply_chain"},
             {"name": "Dependency Vulnerability Matching", "module": "aiaf.registry.advisories"},
             {"name": "Signed Advisory Feed Verification", "module": "aiaf.registry.advisory_feed"},
             {"name": "Data Leakage Detection", "module": "aiaf.analysis.data_leakage",
-             "owasp_ref": "LLM06"},
+             "owasp_ref": "LLM02"},
             {"name": "Adversarial Testing", "module": "aiaf.analysis.adversarial_testing",
              "mitre_atlas_ref": "AML.T0043"},
             {
@@ -569,7 +569,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                     "All findings tagged LOCALLY_OBSERVED; tool descriptor content is "
                     "PROVIDER_DECLARED. Rug-pull diff is LOCALLY_OBSERVED meta-evidence."
                 ),
-                "owasp_ref": "LLM07",
+                "owasp_ref": "LLM03",
                 "mitre_atlas_ref": "AML.T0051",
                 "routes": [
                     "POST /v1/mcp/servers",
@@ -661,7 +661,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                     "Tensor-level statistical detection (SVD rank, activation norm) is the "
                     "planned Phase 7 extension."
                 ),
-                "owasp_ref": "LLM03",
+                "owasp_ref": "LLM04",
                 "mitre_atlas_ref": "AML.T0018",
                 "nist_ai_rmf_ref": "MEASURE-2.5",
             },
@@ -842,7 +842,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                     "Trust label distribution is exposed in store assessment summaries so "
                     "operators can detect trust-label drift in large stores."
                 ),
-                "owasp_ref": "LLM03",
+                "owasp_ref": "LLM08",
                 "nist_ai_rmf_ref": "GOVERN-1.2",
                 "eu_ai_act_ref": "Article 10",
                 "routes": [
@@ -902,8 +902,8 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
             "(PATCH, CONFIG_CHANGE, MODEL_SWAP, GUARDRAIL_ADD, POLICY_UPDATE, MANUAL_REVIEW). "
             "All evidence is LOCALLY_OBSERVED — the framework observes what it is told; "
             "it does not make independent claims about model ground-truth behaviour. "
-            "Findings map to NIST AI RMF GOVERN-1.7 / MANAGE-1.3 / GOVERN-6.2, "
-            "OWASP-LLM09 (Overreliance), and EU AI Act Article 9 (risk management)."
+            "Findings map to NIST AI RMF GOVERN-1.7 / MANAGE-1.3 / GOVERN-6.2 "
+            "and EU AI Act Article 9 (risk management)."
         ),
         "components": [
             {
@@ -960,7 +960,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                     "time windows.  Status: NORMAL < ELEVATED < ANOMALY_DETECTED < CRITICAL."
                 ),
                 "nist_ai_rmf_ref": "MEASURE-2.6",
-                "owasp_ref": "LLM09",
+                "owasp_ref": "LLM10",
                 "routes": [
                     "POST /v1/ops/telemetry/events",
                     "GET  /v1/ops/telemetry/{model_id}/{event_type}/summary",
@@ -1047,7 +1047,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                     "Status: CLEAN → SUSPICIOUS → BACKDOOR_SUSPECTED → POISONING_SUSPECTED."
                 ),
                 "nist_ai_rmf_ref": "MEASURE-2.5",
-                "owasp_ref": "LLM03 Training Data Poisoning",
+                "owasp_ref": "LLM04 Data and Model Poisoning",
                 "routes": ["POST /v1/advanced/poisoning/assess"],
             },
             {
@@ -1063,7 +1063,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                     "Risk: NEGLIGIBLE → LOW → MEDIUM → HIGH → CRITICAL."
                 ),
                 "nist_ai_rmf_ref": "MEASURE-2.6",
-                "owasp_ref": "LLM10 Model Theft",
+                "owasp_ref": "LLM10 Unbounded Consumption",
                 "routes": ["POST /v1/advanced/extraction/assess"],
             },
             {
