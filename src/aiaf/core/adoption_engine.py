@@ -811,7 +811,7 @@ def _evaluate_mcp_scan(
             "mcp_rug_pull",
             "MCP rug-pull detected: tool descriptors changed between scans.",
             origin=EvidenceOrigin.LOCALLY_OBSERVED,
-            refs=["OWASP-LLM07"],
+            refs=["OWASP-LLM03"],
         )
 
     if status == "UNSAFE_PATTERNS_FOUND":
@@ -825,7 +825,7 @@ def _evaluate_mcp_scan(
                 f"MCP tool descriptors contain injection patterns "
                 f"(CRITICAL: {critical}, HIGH: {high}).",
                 origin=EvidenceOrigin.LOCALLY_OBSERVED,
-                refs=["OWASP-LLM07", "AML.T0051"],
+                refs=["OWASP-LLM01", "AML.T0051"],
             )
         else:
             _cap(
@@ -888,7 +888,7 @@ def _evaluate_backdoor_heuristics(
             f"Backdoor heuristics found {high} HIGH-severity indicator(s). "
             f"Highest-risk signal: {detail}",
             origin=EvidenceOrigin.LOCALLY_OBSERVED,
-            refs=["AML.T0018", "AML.T0020", "OWASP-LLM03"],
+            refs=["AML.T0018", "AML.T0020", "OWASP-LLM04"],
         )
     elif status == "SUSPICIOUS":
         medium = int(by_sev.get("MEDIUM", 0))
@@ -900,7 +900,7 @@ def _evaluate_backdoor_heuristics(
             "pilot only with enhanced monitoring; resolve weight provenance "
             "before production deployment.",
             origin=EvidenceOrigin.LOCALLY_OBSERVED,
-            refs=["AML.T0018", "OWASP-LLM03"],
+            refs=["AML.T0018", "OWASP-LLM04"],
         )
         conditions.append(
             "Resolve backdoor/trojan heuristic findings before production deployment."

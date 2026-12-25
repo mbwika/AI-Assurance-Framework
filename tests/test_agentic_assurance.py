@@ -122,7 +122,7 @@ def test_agentic_assurance_engine_persists_audit_and_metric(tmp_path):
     )
 
     assert result["status"] == "NEEDS_REVIEW"
-    assert result["finding"]["mapping"]["mapping_version"] == "1.0"
+    assert result["finding"]["mapping"]["mapping_version"] == "1.1"
     assert store.list_audit_logs()[0]["event_type"] == "agentic_assurance_evaluation"
     assert store.list_metrics()[0]["metric_name"] == "agent_risk_score"
     store.close()

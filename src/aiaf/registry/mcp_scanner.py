@@ -6,7 +6,7 @@ Statically inspects Model Context Protocol (MCP) server tool descriptors for:
    fields (name, description, annotations, and parameter descriptions) for
    instruction-override, persona-hijack, and data-exfiltration patterns.
    These are the "tool poisoning" attacks documented in NSA/CISA MCP guidance
-   (June 2026) and OWASP LLM07.
+   (June 2026) and OWASP LLM01 (indirect prompt injection, 2025 edition).
 
 2. **SSRF-prone parameter surface** — flags parameters whose name, JSON-Schema
    ``format``, or description indicate a caller-supplied URL/endpoint that could

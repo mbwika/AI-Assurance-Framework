@@ -124,7 +124,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     },
     {
         "technique_id": "LLM03",
-        "name": "Supply Chain Vulnerabilities",
+        "name": "Supply Chain",
         "category": CATEGORY_SUPPLY_CHAIN,
         "description": (
             "Risks from third-party models, datasets, plugins, fine-tuning pipelines, "

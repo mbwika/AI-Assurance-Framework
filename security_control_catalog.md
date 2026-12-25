@@ -13,14 +13,14 @@ The security control catalog defines the evidence the framework expects when ass
 | AIAF-RISK-004 Model impact and exposure classification | Establish Continuous AI Security Assurance | `model_risk_profile` | NIST AI RMF MAP 1.1/MAP 3.5/MAP 5.1/MEASURE 2.5, NIST SSDF PO.1/RV.1 |
 | AIAF-RISK-005 Bias and fairness evaluation evidence | Establish Continuous AI Security Assurance | any of `group_metrics`, `has_bias_evaluation`, `has_fairness_metrics`, `bias_evaluation_context` | NIST AI RMF GOVERN 1.1/MAP 5.1/MEASURE 2.5/2.6, EU AI Act Art. 9/10 |
 | AIAF-RISK-006 Factual reliability evaluation evidence | Establish Continuous AI Security Assurance | any of `factuality_evidence`, `retrieval_evidence`, `has_factuality_evaluation`, `has_output_grounding` | OWASP LLM09, NIST AI RMF MAP 5.2/MEASURE 2.1/MANAGE 2.2 |
-| AIAF-SC-001 Model source provenance | Strengthen AI Supply Chain Integrity | `source_url`, `publisher` | OWASP LLM05, NIST SSDF |
+| AIAF-SC-001 Model source provenance | Strengthen AI Supply Chain Integrity | `source_url`, `publisher` | OWASP LLM03, NIST SSDF |
 | AIAF-SC-002 Artifact integrity verification | Strengthen AI Supply Chain Integrity | `sha256` | NIST SSDF, CIS Controls |
-| AIAF-SC-003 Model bill of materials coverage | Strengthen AI Supply Chain Integrity | `license`, `dependencies` | NIST SSDF, OWASP LLM05 |
+| AIAF-SC-003 Model bill of materials coverage | Strengthen AI Supply Chain Integrity | `license`, `dependencies` | NIST SSDF, OWASP LLM03 |
 | AIAF-SC-004 Training artifact lineage | Strengthen AI Supply Chain Integrity | `training_artifacts` | NIST AI RMF, NIST SSDF |
 | AIAF-SC-005 Deployment pipeline traceability | Strengthen AI Supply Chain Integrity | `deployment_pipeline` | NIST SSDF, CIS Controls |
 | AIAF-SC-006 Signed model provenance attestation | Strengthen AI Supply Chain Integrity | `provenance_attestations` | NIST AI RMF GOVERN 6.1/MAP 4.2, MITRE ATLAS AML.T0010/AML.T0018, NIST SSDF |
-| AIAF-SC-007 Dependency vulnerability intelligence | Strengthen AI Supply Chain Integrity | `vulnerability_scan` | NIST AI RMF MAP 4.2/MEASURE 2.7/MANAGE 1.3, NIST SSDF RV.1, OWASP LLM05, CIS Control 7 |
-| AIAF-SC-008 Authenticated vulnerability advisory intelligence | Strengthen AI Supply Chain Integrity | `advisory_feed_policy` | NIST AI RMF MAP 4.2/MEASURE 2.7/MANAGE 1.3, NIST SSDF RV.1, OWASP LLM05, CIS Control 7 |
+| AIAF-SC-007 Dependency vulnerability intelligence | Strengthen AI Supply Chain Integrity | `vulnerability_scan` | NIST AI RMF MAP 4.2/MEASURE 2.7/MANAGE 1.3, NIST SSDF RV.1, OWASP LLM03, CIS Control 7 |
+| AIAF-SC-008 Authenticated vulnerability advisory intelligence | Strengthen AI Supply Chain Integrity | `advisory_feed_policy` | NIST AI RMF MAP 4.2/MEASURE 2.7/MANAGE 1.3, NIST SSDF RV.1, OWASP LLM03, CIS Control 7 |
 | AIAF-AGT-001 Agent tool and permission inventory | Improve Agentic AI Security | `tools`, `permissions` | OWASP LLM06, CIS Controls |
 | AIAF-AGT-002 Autonomy and human review constraints | Improve Agentic AI Security | `autonomy_level`, `human_review_required` | NIST AI RMF Govern/Manage, OWASP LLM06 |
 | AIAF-AGT-003 Agent policy constraints | Improve Agentic AI Security | `agent_policy` or `agent_policy_profile` | NIST AI RMF Govern/Manage, OWASP LLM06, CIS Controls |

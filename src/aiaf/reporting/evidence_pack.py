@@ -174,7 +174,7 @@ _OWASP_LLM_CONTROLS: list[dict[str, Any]] = [
     {"control_id": "LLM02", "title": "Sensitive Information Disclosure",
      "evidence_types": ["redteam", "findings", "policy_enforcement"],
      "description": "Prevent models from exposing secrets, personal data, or protected information."},
-    {"control_id": "LLM03", "title": "Supply Chain Vulnerabilities",
+    {"control_id": "LLM03", "title": "Supply Chain",
      "evidence_types": ["bom", "adoption_verdict", "findings"],
      "description": "Manage compromise risks in models, datasets, plugins, and third-party components."},
     {"control_id": "LLM04", "title": "Data and Model Poisoning",
