@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-THREAT_FRAMEWORKS_VERSION = "1.1"
+THREAT_FRAMEWORKS_VERSION = "1.2"
 
 FRAMEWORK_AIAF = "AIAF Threat Intel"
 FRAMEWORK_OWASP_LLM = "OWASP LLM Top 10 2025"
@@ -25,7 +25,7 @@ THREAT_FRAMEWORK_PROFILES: dict[str, dict[str, str]] = {
     },
     FRAMEWORK_MITRE_ATLAS: {
         "name": FRAMEWORK_MITRE_ATLAS,
-        "version": "5.6.0",
+        "version": "2026.12",
         "source_url": "https://atlas.mitre.org/",
     },
     FRAMEWORK_OWASP_AGENTIC: {

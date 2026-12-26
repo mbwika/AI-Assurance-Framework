@@ -254,7 +254,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     # ── MITRE ATLAS ────────────────────────────────────────────────────────────
     {
         "technique_id": "AML.T0018",
-        "name": "Manipulate AI Model",
+        "name": "Manipulate AI Model Artifact",
         "category": CATEGORY_MODEL_INTEGRITY,
         "description": (
             "Adversary implants a trigger in model weights during training or fine-tuning "
@@ -270,7 +270,7 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
     },
     {
         "technique_id": "AML.T0020",
-        "name": "Poison Training Data",
+        "name": "Training Data Poisoning",
         "category": CATEGORY_DATA_ATTACKS,
         "description": (
             "Injecting malicious examples into training or fine-tuning datasets to "
@@ -285,17 +285,18 @@ _BUILTIN_THREATS: list[dict[str, Any]] = [
         "source": SOURCE_MITRE_ATLAS,
     },
     {
-        "technique_id": "AML.T0024",
-        "name": "Exfiltration via AI Inference API",
+        "technique_id": "AML.T0144",
+        "name": "Recover AI Model Internals",
         "category": CATEGORY_EXFILTRATION,
         "description": (
-            "Systematic black-box querying to reconstruct model weights, decision "
-            "boundaries, or training data without direct access to model internals."
+            "Systematic black-box querying to recover a model's non-public internals, "
+            "such as its architecture, parameters or decision boundaries, without "
+            "direct access to them."
         ),
         "affected_asset_types": [ASSET_MODEL],
         "severity": SEVERITY_HIGH,
         "owasp_llm_id": "LLM10",
-        "mitre_atlas_id": "AML.T0024",
+        "mitre_atlas_id": "AML.T0144",
         "capability_triggers": [],
         "recommended_controls": ["rate_limiting", "output_watermarking", "query_anomaly_detection"],
         "source": SOURCE_MITRE_ATLAS,

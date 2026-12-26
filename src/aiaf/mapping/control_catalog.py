@@ -153,7 +153,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "standards": {
             "OWASP Top 10 for LLMs": ["LLM03 Supply Chain"],
             "NIST AI RMF": ["GOVERN 6.1", "MAP 4.1"],
-            "MITRE ATLAS": ["AML.T0010 AI Supply Chain Compromise"],
+            "MITRE ATLAS": ["AML.T0010 Supply Chain Compromise"],
             "NIST SSDF": ["PS.3"],
         },
         "threats": ["unknown_model_origin", "untrusted_publisher"],
@@ -167,7 +167,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "evidence_fields": ["sha256"],
         "standards": {
             "NIST AI RMF": ["MAP 4.2"],
-            "MITRE ATLAS": ["AML.T0018 Manipulate AI Model"],
+            "MITRE ATLAS": ["AML.T0018 Manipulate AI Model Artifact"],
             "NIST SSDF": ["PS.2", "PS.3"],
             "CIS Controls": ["Control 2 Inventory and Control of Software Assets"],
         },
@@ -182,7 +182,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "evidence_fields": ["license", "dependencies"],
         "standards": {
             "NIST AI RMF": ["GOVERN 6.1", "MAP 4.1"],
-            "MITRE ATLAS": ["AML.T0010 AI Supply Chain Compromise"],
+            "MITRE ATLAS": ["AML.T0010 Supply Chain Compromise"],
             "NIST SSDF": ["PO.3", "PS.3"],
             "OWASP Top 10 for LLMs": ["LLM03 Supply Chain"],
         },
@@ -197,7 +197,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "evidence_fields": ["training_artifacts"],
         "standards": {
             "NIST AI RMF": ["GOVERN 6.1", "MAP 4.1", "MAP 4.2"],
-            "MITRE ATLAS": ["AML.T0010.002 AI Supply Chain Compromise: Data"],
+            "MITRE ATLAS": ["AML.T0010.002 Supply Chain Compromise: Data Repository"],
             "NIST SSDF": ["PO.3", "PS.3"],
         },
         "threats": ["unknown_training_lineage", "training_data_exposure"],
@@ -225,7 +225,7 @@ CONTROL_CATALOG: list[dict[str, Any]] = [
         "evidence_fields": ["provenance_attestations"],
         "standards": {
             "NIST AI RMF": ["GOVERN 6.1", "MAP 4.2"],
-            "MITRE ATLAS": ["AML.T0010 AI Supply Chain Compromise", "AML.T0018 Manipulate AI Model"],
+            "MITRE ATLAS": ["AML.T0010 Supply Chain Compromise", "AML.T0018 Manipulate AI Model Artifact"],
             "NIST SSDF": ["PS.2", "PS.3"],
         },
         "threats": ["model_tampering", "artifact_substitution", "forged_provenance"],
