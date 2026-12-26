@@ -1150,7 +1150,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                 ),
                 "nist_ai_rmf_ref": "GOVERN-1.1",
                 "owasp_ref": "LLM01–LLM10",
-                "mitre_atlas_ref": "AML.T0018–AML.T0070",
+                "mitre_atlas_ref": "AML.T0018–AML.T0144",
                 "routes": [
                     "GET  /v1/threat-intel/techniques",
                     "GET  /v1/threat-intel/techniques/{id}",
@@ -1290,7 +1290,7 @@ ARCHITECTURE_LAYERS: list[dict[str, Any]] = [
                 ),
                 "nist_ai_rmf_ref": "MEASURE-2.6",
                 "owasp_ref": "ASI06 Memory & Context Poisoning",
-                "mitre_atlas_ref": "AML.T0020 Poison Training Data",
+                "mitre_atlas_ref": "AML.T0020 Training Data Poisoning",
                 "routes": [
                     "POST /v1/memory-integrity/stores",
                     "GET  /v1/memory-integrity/stores/{id}",

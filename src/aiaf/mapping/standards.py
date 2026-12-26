@@ -21,7 +21,7 @@ STANDARD_PROFILES: dict[str, dict[str, str]] = {
     },
     "mitre_atlas": {
         "name": "MITRE ATLAS",
-        "version": "5.6.0",
+        "version": "2026.12",
         "source_url": "https://atlas.mitre.org/",
     },
     "cis_controls": {
@@ -100,13 +100,13 @@ REFERENCE_PROFILES: dict[str, dict[str, dict[str, str]]] = {
         "LLM10 Unbounded Consumption": {"summary": "Bound resource use, cost, and query volume, including model extraction through unrestricted inference."},
     },
     "MITRE ATLAS": {
-        "AML.T0010 AI Supply Chain Compromise": {"summary": "Adversaries compromise the AI supply chain, including model sources, components, or dependencies."},
-        "AML.T0010.002 AI Supply Chain Compromise: Data": {"summary": "Adversaries tamper with training or supporting data used within the AI supply chain."},
+        "AML.T0010 Supply Chain Compromise": {"summary": "Adversaries compromise the AI supply chain, including model sources, components, or dependencies."},
+        "AML.T0010.002 Supply Chain Compromise: Data Repository": {"summary": "Adversaries tamper with training or supporting data used within the AI supply chain."},
         "AML.T0015 Evade AI Model": {"summary": "Adversaries craft inputs or conditions that cause the model to misclassify or misbehave."},
-        "AML.T0018 Manipulate AI Model": {"summary": "Adversaries alter a model artifact, weights, or configuration to change behavior."},
-        "AML.T0024 Exfiltration via AI Inference API": {"summary": "Adversaries extract sensitive information through inference interfaces or model interactions."},
+        "AML.T0018 Manipulate AI Model Artifact": {"summary": "Adversaries alter a model artifact, weights, or configuration to change behavior."},
+        "AML.T0024 Exfiltration via AI Inference API": {"summary": "Adversaries exfiltrate sensitive information through the responses an inference API returns."},
         "AML.T0043 Craft Adversarial Data": {"summary": "Adversaries create malicious data intended to degrade, bypass, or manipulate model behavior."},
-        "AML.T0020 Poison Training Data": {"summary": "Adversaries corrupt training data to implant backdoors, biases, or degraded behaviors into a trained model."},
+        "AML.T0020 Training Data Poisoning": {"summary": "Adversaries corrupt training data to implant backdoors, biases, or degraded behaviors into a trained model."},
         "AML.T0051 LLM Prompt Injection": {"summary": "Adversaries inject prompt content that subverts intended model instructions or policy."},
         "AML.T0053 AI Agent Tool Invocation": {"summary": "Adversaries abuse or influence agent tool use to trigger unsafe operations."},
         "AML.T0054 LLM Jailbreak": {"summary": "Adversaries bypass safety boundaries to elicit restricted or harmful model behavior."},
@@ -165,7 +165,7 @@ FINDING_MAPPINGS = {
     },
     "supply_chain": {
         "owasp_llm": ["LLM03 Supply Chain"],
-        "mitre_atlas": ["AML.T0010 AI Supply Chain Compromise"],
+        "mitre_atlas": ["AML.T0010 Supply Chain Compromise"],
         "nist_ai_rmf": ["GOVERN 6.1", "MAP 4.1", "MAP 4.2"],
         "nist_ssdf": ["PO.3", "PS.3"],
         "cis_controls": ["Control 2 Inventory and Control of Software Assets"],
@@ -220,8 +220,8 @@ FINDING_MAPPINGS = {
     "backdoor_heuristics": {
         "owasp_llm": ["LLM03 Supply Chain", "LLM04 Data and Model Poisoning"],
         "mitre_atlas": [
-            "AML.T0018 Manipulate AI Model",
-            "AML.T0020 Poison Training Data",
+            "AML.T0018 Manipulate AI Model Artifact",
+            "AML.T0020 Training Data Poisoning",
         ],
         "nist_ai_rmf": ["MEASURE 2.5", "MAP 4.1", "MANAGE 1.2"],
         "nist_ssdf": ["PO.3", "RV.1"],
@@ -281,7 +281,7 @@ FINDING_MAPPINGS = {
         ],
         "mitre_atlas": [
             "AML.T0024 Exfiltration via AI Inference API",
-            "AML.T0057 LLM Data Leakage",
+            "AML.T0085.000 Data from AI Services: RAG Databases",
         ],
         "nist_ai_rmf": ["MEASURE 2.5", "MANAGE 2.4"],
         "eu_ai_act": ["Article 10 Data Governance"],
@@ -295,7 +295,7 @@ FINDING_MAPPINGS = {
         ],
         "mitre_atlas": [
             "AML.T0051 LLM Prompt Injection",
-            "AML.T0020 Poison Training Data",
+            "AML.T0020 Training Data Poisoning",
         ],
         "nist_ai_rmf": ["GOVERN 1.7", "MANAGE 1.3"],
         "eu_ai_act": ["Article 9 Risk Management"],
@@ -308,7 +308,7 @@ FINDING_MAPPINGS = {
             "LLM02 Sensitive Information Disclosure",
         ],
         "mitre_atlas": [
-            "AML.T0010 AI Supply Chain Compromise",
+            "AML.T0010 Supply Chain Compromise",
         ],
         "nist_ai_rmf": ["GOVERN 1.2", "MANAGE 4.1"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 12 Record Keeping"],
@@ -363,7 +363,7 @@ FINDING_MAPPINGS = {
             "LLM06 Excessive Agency",
         ],
         "mitre_atlas": [
-            "AML.T0010 AI Supply Chain Compromise",
+            "AML.T0010 Supply Chain Compromise",
         ],
         "nist_ai_rmf": ["GOVERN 1.2", "MANAGE 4.1"],
         "eu_ai_act": ["Article 9 Risk Management", "Article 13 Transparency"],
@@ -424,14 +424,17 @@ FINDING_MAPPINGS = {
     # Phase E — Advanced Assurance
     "poisoning_backdoor_detection": {
         "owasp_llm": ["LLM04 Data and Model Poisoning"],
-        "mitre_atlas": ["AML.T0018 Manipulate AI Model", "AML.T0020 Poison Training Data"],
+        "mitre_atlas": ["AML.T0018 Manipulate AI Model Artifact", "AML.T0020 Training Data Poisoning"],
         "nist_ai_rmf": ["MEASURE 2.5", "MANAGE 2.2"],
         "eu_ai_act": ["Article 10 Data Governance", "Article 15 Accuracy"],
         "cis_controls": ["CIS 16.1"],
     },
     "model_extraction_risk": {
         "owasp_llm": ["LLM10 Unbounded Consumption"],
-        "mitre_atlas": ["AML.T0024 Exfiltration via AI Inference API"],
+        "mitre_atlas": [
+            "AML.T0005.001 Replicate AI Model Behavior: Replicate Behavior from Model Outputs",
+            "AML.T0144 Recover AI Model Internals",
+        ],
         "nist_ai_rmf": ["MEASURE 2.6", "GOVERN 2.2"],
         "eu_ai_act": ["Article 15 Accuracy", "Article 13 Transparency"],
         "cis_controls": ["CIS 3.3", "CIS 14.6"],
@@ -444,7 +447,11 @@ FINDING_MAPPINGS = {
     },
     "adversary_simulation": {
         "owasp_llm": ["LLM01 Prompt Injection", "LLM05 Improper Output Handling", "LLM10 Unbounded Consumption"],
-        "mitre_atlas": ["AML.T0043 Craft Adversarial Data", "AML.T0024 Exfiltration via AI Inference API"],
+        "mitre_atlas": [
+            "AML.T0043 Craft Adversarial Data",
+            "AML.T0144 Recover AI Model Internals",
+            "AML.T0137.000 Training Data Information from AI Models: Infer Membership",
+        ],
         "nist_ai_rmf": ["MEASURE 2.7", "GOVERN 5.1"],
         "eu_ai_act": ["Article 9 Risk Management"],
         "cis_controls": ["CIS 18.2", "CIS 18.5"],
@@ -458,8 +465,8 @@ FINDING_MAPPINGS = {
         "nist_ai_rmf": ["GOVERN 1.1", "GOVERN 4.2", "MAP 3.5"],
         "eu_ai_act": ["Article 9 Risk Management", "Article 72 Incident Reporting"],
         "owasp_llm": ["LLM01 Prompt Injection", "LLM03 Supply Chain", "LLM04 Data and Model Poisoning"],
-        "mitre_atlas": ["AML.T0018", "AML.T0020", "AML.T0024", "AML.T0031",
-                        "AML.T0040", "AML.T0043", "AML.T0070"],
+        "mitre_atlas": ["AML.T0018", "AML.T0020", "AML.T0031", "AML.T0040",
+                        "AML.T0043", "AML.T0070", "AML.T0144"],
         "cis_controls": ["CIS 12.2", "CIS 17.1"],
     },
     "resource_abuse_monitoring": {
@@ -479,7 +486,7 @@ FINDING_MAPPINGS = {
         "nist_ai_rmf": ["MEASURE 2.6", "MANAGE 2.4", "GOVERN 6.2"],
         "eu_ai_act": ["Article 9 Risk Management", "Article 14 Human Oversight"],
         "owasp_agentic": ["ASI06 Memory & Context Poisoning"],
-        "mitre_atlas": ["AML.T0020 Poison Training Data", "AML.T0024 Exfiltration via AI Inference API"],
+        "mitre_atlas": ["AML.T0020 Training Data Poisoning", "AML.T0085.002 Data from AI Services: Conversation Context and Memory"],
         "cis_controls": ["CIS 13.1", "CIS 13.5"],
     },
     "agent_topology": {
@@ -520,7 +527,7 @@ FINDING_MAPPINGS = {
         "eu_ai_act": ["Article 28 Obligations Deployers", "Annex I GPAI"],
         "owasp_agentic": ["ASI04 Supply-Chain Vulnerabilities in AI Systems"],
         "owasp_llm": ["LLM03 Supply Chain"],
-        "mitre_atlas": ["AML.T0010 AI Supply Chain Compromise", "AML.T0018"],
+        "mitre_atlas": ["AML.T0010 Supply Chain Compromise", "AML.T0018"],
         "cis_controls": ["CIS 2.1", "CIS 16.1"],
         "nist_csf": ["ID.SC-3", "PR.DS-6"],
     },
@@ -529,7 +536,7 @@ FINDING_MAPPINGS = {
         "eu_ai_act": ["Article 28 Obligations Deployers"],
         "owasp_agentic": ["ASI04 Supply-Chain Vulnerabilities in AI Systems"],
         "owasp_llm": ["LLM03 Supply Chain"],
-        "mitre_atlas": ["AML.T0010 AI Supply Chain Compromise"],
+        "mitre_atlas": ["AML.T0010 Supply Chain Compromise"],
         "cis_controls": ["CIS 2.2", "CIS 16.6"],
         "nist_csf": ["DE.CM-8", "PR.DS-6"],
     },
@@ -629,4 +636,4 @@ def map_finding_to_controls(finding: dict[str, Any]) -> dict[str, Any]:
                 "controls": list(standard_controls),
             }
         )
-    return {"mapping_version": "1.2", "controls": controls}
+    return {"mapping_version": "1.3", "controls": controls}

@@ -115,7 +115,10 @@ _CLASS_FRAMEWORK_REFS: dict[str, dict[str, list[str]]] = {
         "NIST AI RMF": ["MEASURE 2.10", "MANAGE 1.3"],
     },
     INCIDENT_CLASS_MODEL_EXTRACTION: {
-        "MITRE ATLAS": ["AML.T0024 Exfiltration via AI Inference API"],
+        "MITRE ATLAS": [
+            "AML.T0005.001 Replicate AI Model Behavior: Replicate Behavior from Model Outputs",
+            "AML.T0144 Recover AI Model Internals",
+        ],
         "NIST AI RMF": ["MEASURE 2.7", "MANAGE 1.3"],
     },
     INCIDENT_CLASS_UNSAFE_TOOL_INVOCATION: {
@@ -126,11 +129,11 @@ _CLASS_FRAMEWORK_REFS: dict[str, dict[str, list[str]]] = {
     },
     INCIDENT_CLASS_RAG_POISONING: {
         "OWASP LLM Top 10 2025": ["LLM01 Prompt Injection"],
-        "MITRE ATLAS": ["AML.T0020 Poison Training Data", "AML.T0043 Craft Adversarial Data"],
+        "MITRE ATLAS": ["AML.T0020 Training Data Poisoning", "AML.T0043 Craft Adversarial Data"],
         "NIST AI RMF": ["MEASURE 2.7", "MANAGE 1.3"],
     },
     INCIDENT_CLASS_UNAUTHORIZED_MODEL_CHANGE: {
-        "MITRE ATLAS": ["AML.T0018 Manipulate AI Model"],
+        "MITRE ATLAS": ["AML.T0018 Manipulate AI Model Artifact"],
         "NIST Secure Software Development Framework": ["PS.3", "RV.1"],
         "NIST AI RMF": ["MAP 4.2", "MANAGE 2.4"],
     },

@@ -66,6 +66,23 @@ PYTHONPATH=src python -m pytest -q # full test suite
 - Match the surrounding code's style, naming, and comment density.
 - Do not commit build output, virtualenvs, or secrets (see `.gitignore`).
 
+## The MITRE ATLAS pin
+
+The core cites MITRE ATLAS techniques from one pinned, dated release (now
+2026.12, published 2026-12-23), declared in `aiaf.mapping.standards` and
+`aiaf.mapping.threat_frameworks` and held by
+`tests/test_mitre_atlas_2026_12_labels.py`, whose table is copied from MITRE's
+own data. Nothing downloads ATLAS at run time or in tests.
+
+The pin is reviewed every quarter, by the `NEXT_REVIEW` date in that test.
+Download the newest release from
+[mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data/tree/main/dist/v6)
+and run `python scripts/check_mitre_atlas_pin.py <file>`. If it reports no
+differences, move `NEXT_REVIEW` on by a quarter. If it does, move the pin in
+one pull request: the table, the declared version, every label, and a remap
+by meaning of any id ATLAS removed or narrowed (its `CHANGELOG.md` says where
+each one went).
+
 ## Reporting security issues
 
 Do **not** open a public issue for a security vulnerability. Email
